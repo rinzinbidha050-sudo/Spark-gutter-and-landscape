@@ -7,6 +7,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spark Gutter & Landscape</title>
 
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.gallery-item {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item h3 {
+  padding: 18px;
+  color: #536b43;
+}
 <style>
 * {
   margin: 0;
