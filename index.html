@@ -3,104 +3,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spark Gutter & Landscape</title>
 
-  <title>My Website</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #333;
-      background: #f8f9fa;
-    }
+body {
+  font-family: Arial, sans-serif;
+  color: #343b30;
+  background: #faf9f5;
+  line-height: 1.6;
+}
 
-    nav {
-      background: #145c55;
-      padding: 20px;
-      text-align: center;
-    }
+nav {
+  background: #536b43;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 15px;
-      font-weight: bold;
-    }
+.logo {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
 
-    .hero {
-      background: #dceeea;
-      text-align: center;
-      padding: 80px 20px;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
 
-    .hero h1 {
-      font-size: 40px;
-      color: #145c55;
-    }
+nav a:hover {
+  color: #e8e3d5;
+}
 
-    .hero p {
-      font-size: 18px;
-    }
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(35,55,34,.85),
+    rgba(35,55,34,.25)),
+    url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b")
+    center/cover;
+}
 
-    section {
-      padding: 50px 20px;
-      text-align: center;
-    }
+.hero-content {
+  max-width: 650px;
+}
 
-    button {
-      background: #145c55;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+.hero h1 {
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
 
-    footer {
-      background: #145c55;
-      color: white;
-      text-align: center;
-      padding: 20px;
-    }
-  </style>
+.hero p {
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  background: #c5c9a6;
+  color: #303b2a;
+  padding: 13px 27px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: white;
+}
+
+section {
+  padding: 75px 9%;
+  text-align: center;
+}
+
+.section-title {
+  color: #536b43;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.intro {
+  max-width: 750px;
+  margin: auto;
+}
+
+.services {
+  background: #eeeee5;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.service-card {
+  background: white;
+  padding: 32px 22px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.06);
+}
+
+.service-card .symbol {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  color: #536b43;
+  margin-bottom: 12px;
+}
+
+.why {
+  background: #faf9f5;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.why-card {
+  padding: 20px;
+}
+
+.why-card h3 {
+  color: #536b43;
+  margin-bottom: 10px;
+}
+
+.gallery {
+  background: #eeeee5;
+}
+
+.gallery p {
+  margin-bottom: 20px;
+}
+
+.contact {
+  background: #536b43;
+  color: white;
+}
+
+.contact h2 {
+  color: white;
+}
+
+.contact a {
+  color: white;
+}
+
+footer {
+  background: #35452e;
+  color: white;
+  text-align: center;
+  padding: 22px;
+}
+
+@media(max-width: 650px) {
+  nav {
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 5px 8px;
+  }
+
+  .hero {
+    min-height: 450px;
+    padding: 55px 7%;
+  }
+
+  section {
+    padding: 55px 7%;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <nav>
+<nav>
+  <div class="logo">SPARK GUTTER & LANDSCAPE</div>
+  <div>
     <a href="#home">Home</a>
     <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
-  </nav>
-
-  <div class="hero" id="home">
-    <h1>Welcome to My Website</h1>
-    <p>Discover something amazing with us.</p>
-    <button onclick="alert('Thank you for visiting!')">
-      Get Started
-    </button>
   </div>
+</nav>
 
-  <section id="about">
-    <h2>About Us</h2>
+<header class="hero" id="home">
+  <div class="hero-content">
+    <h1>Bringing Nature and Care to Your Outdoors</h1>
     <p>
-      We are passionate about providing
-      quality services and creating
-      wonderful experiences.
+      Professional gutter and landscaping services
+      to help keep your property clean, beautiful
+      and well maintained.
     </p>
-  </section>
+    <a href="#contact" class="btn">Get a Quote</a>
+  </div>
+</header>
 
-  <section id="contact">
-    <h2>Contact Us</h2>
-    <p>Email: hello@example.com</p>
-    <p>Phone: 0400 000 000</p>
-  </section>
+<section id="about">
+  <div class="intro">
+    <h2 class="section-title">Welcome to Spark</h2>
+    <p>
+      At Spark Gutter & Landscape, we believe
+      every property deserves care and attention.
+      We are dedicated to helping you maintain
+      clean gutters and beautiful outdoor spaces.
+    </p>
+  </div>
+</section>
 
-  <footer>
-    <p>© 2026 My Website. All rights reserved.</p>
-  </footer>
+<section class="services" id="services">
+  <h2 class="section-title">Our Services</h2>
+  <p>Taking care of your property, inside and out.</p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="symbol">🏠</div>
+      <h3>Gutter Cleaning</h3>
+      <p>
+        Gutter cleaning and maintenance
+        to help keep your drainage system clear.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="symbol">🌱</div>
+      <h3>Garden Maintenance</h3>
+      <p>
+        Helping keep your garden neat,
+        fresh and well maintained.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="symbol">🌳</div>
+      <h3>Landscaping</h3>
+      <p>
+        Creating attractive and welcoming
+        outdoor spaces for your property.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="why">
+  <h2 class="section-title">Why Choose Spark?</h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <h3>Quality Focus</h3>
+      <p>Attention to detail in every job.</p>
+    </div>
+
+    <div class="why-card">
+      <h3>Reliable Service</h3>
+      <p>Committed to looking after your property.</p>
+    </div>
+
+    <div class="why-card">
+      <h3>Customer Care</h3>
+      <p>Your satisfaction matters to us.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <h2 class="section-title">Our Work</h2>
+  <p>
+    A glimpse of the outdoor spaces and property
+    maintenance work we do.
+  </p>
+  <p>Project photos coming soon.</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Let's Talk About Your Property</h2>
+  <p>Contact us to discuss your service requirements.</p>
+  <p>Email: YOUR-EMAIL-HERE</p>
+  <p>Phone: YOUR-PHONE-HERE</p>
+  <br>
+  <a href="mailto:YOUR-EMAIL-HERE" class="btn">
+    Contact Us
+  </a>
+</section>
+
+<footer>
+  <p>© 2026 Spark Gutter & Landscape. All rights reserved.</p>
+</footer>
 
 </body>
 </html>
+
